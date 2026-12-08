@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Organizers | Singing Competition Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Common Navigation Menu -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">&#9835; Singing Competition Portal</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="registration.html">Register</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header style="background: #1e1b4b; color: white; padding: 45px 20px; text-align: center;">
+        <div class="container">
+            <h1 style="font-size: 32px; font-weight: 800; margin-bottom: 8px;">Contact Organizing Committee</h1>
+            <p style="opacity: 0.9; max-width: 600px; margin: 0 auto; font-size: 16px;">
+                Have questions regarding audition slots, rules, or registration status? Reach out to our organizing team.
+            </p>
+        </div>
+    </header>
+
+    <main class="container" style="margin-top: 40px; margin-bottom: 60px;">
+        <div class="grid-2">
+
+            <!-- Left Column: Official Contact & Venue Details -->
+            <div>
+                <div class="card" style="margin-bottom: 24px;">
+                    <h2 style="font-size: 22px; color: var(--dark); margin-bottom: 16px;">Event Venue & Helpdesk</h2>
+                    
+                    <div style="margin-bottom: 16px;">
+                        <h4 style="color: var(--primary); font-size: 15px; margin-bottom: 4px;">&#127979; Competition Venue:</h4>
+                        <p style="color: var(--dark-muted); font-size: 14px;">
+                            Grand University Auditorium, Arts & Cultural Center<br>
+                            University Campus, College Boulevard<br>
+                            Kolkata / New Delhi, India - 700032
+                        </p>
+                    </div>
+
+                    <div style="margin-bottom: 16px;">
+                        <h4 style="color: var(--primary); font-size: 15px; margin-bottom: 4px;">&#9742; Organizing Desk Helpline:</h4>
+                        <p style="color: var(--dark-muted); font-size: 14px;">
+                            Phone: +91 98765 43210 / +91 98123 45678<br>
+                            Hours: Monday – Saturday (9:00 AM – 6:00 PM)
+                        </p>
+                    </div>
+
+                    <div style="margin-bottom: 16px;">
+                        <h4 style="color: var(--primary); font-size: 15px; margin-bottom: 4px;">&#9993; Official Email:</h4>
+                        <p style="color: var(--dark-muted); font-size: 14px;">
+                            General Queries: <strong>singing.competition2026@college.edu</strong><br>
+                            Audition Helpdesk: <strong>auditions.support@college.edu</strong>
+                        </p>
+                    </div>
+
+                    <div>
+                        <h4 style="color: var(--primary); font-size: 15px; margin-bottom: 4px;">&#128100; Faculty Coordinators:</h4>
+                        <p style="color: var(--dark-muted); font-size: 14px;">
+                            Prof. R. Mukherjee (Convener, Dept of Web Technology & Performing Arts)<br>
+                            Dr. S. Banerjee (Cultural Coordinator)
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card" style="background: #eef2ff; border: 1px solid #c7d2fe;">
+                    <h3 style="color: #3730a3; margin-bottom: 8px;">Audition Day Checklist</h3>
+                    <p style="color: #4338ca; font-size: 13px; line-height: 1.6;">
+                        Please bring your digital or printed <strong>Audition Pass</strong> generated from this portal (containing your Registration ID e.g., <code>SC001</code>) along with your college identity card and karaoke track on a USB flash drive.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right Column: Interactive Inquiry Form -->
+            <div>
+                <div class="card">
+                    <h2 style="font-size: 22px; color: var(--dark); margin-bottom: 16px;">Send us an Inquiry</h2>
+                    <form onsubmit="handleInquiry(event)">
+                        <div class="form-group">
+                            <label for="contact-name">Your Full Name <span class="required">*</span></label>
+                            <input type="text" id="contact-name" class="form-control" placeholder="Enter your name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contact-email">Email Address <span class="required">*</span></label>
+                            <input type="email" id="contact-email" class="form-control" placeholder="Enter your email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contact-subject">Inquiry Subject <span class="required">*</span></label>
+                            <select id="contact-subject" class="form-control" required>
+                                <option value="">-- Select Subject --</option>
+                                <option value="Audition Schedule">Audition Schedule Query</option>
+                                <option value="Category Rules">Category Rules & Track Duration</option>
+                                <option value="Registration ID Verification">Registration ID Verification</option>
+                                <option value="Accompaniment">Instrument Accompaniment & Audio</option>
+                                <option value="Other">Other Question</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contact-message">Message / Question <span class="required">*</span></label>
+                            <textarea id="contact-message" rows="4" class="form-control" placeholder="Write your message here..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Message</button>
+                    </form>
+
+                    <div id="contact-alert" style="display: none; margin-top: 15px; padding: 12px; border-radius: 6px; font-size: 13px; background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; text-align: center;">
+                        &#10004; Thank you! Your query has been received. Our coordinator will contact you shortly.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        function handleInquiry(e) {
+            e.preventDefault();
+            const alertBox = document.getElementById("contact-alert");
+            if (alertBox) {
+                alertBox.style.display = "block";
+            }
+            e.target.reset();
+        }
+    </script>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Singing Competition Portal</h4>
+                <p>Academic Web Technology Project demonstrating HTML5, CSS3, JavaScript, Java Servlets, and Apache Tomcat Deployment.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Navigation</h4>
+                <p><a href="index.html">Home</a> &bull; <a href="about.html">About Rules</a> &bull; <a href="categories.html">Singing Categories</a></p>
+                <p><a href="registration.html">Register</a> &bull; <a href="participants">Participants</a> &bull; <a href="dashboard">Dashboard</a> &bull; <a href="contact.html">Contact</a></p>
+            </div>
+            <div class="footer-section">
+                <h4>Academic Syllabus</h4>
+                <p>Designed for College Web Technology Examination: Covers CLO1, CLO2, and CLO3.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Singing Competition Portal &bull; College Web Technology Academic Project</p>
+        </div>
+    </footer>
+
+</body>
+</html>

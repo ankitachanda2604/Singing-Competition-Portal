@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Participant Directory | Singing Competition Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Common Navigation Menu -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">&#9835; Singing Competition Portal</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="registration.html">Register</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header style="background: #1e1b4b; color: white; padding: 40px 20px;">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+            <div>
+                <h1 style="font-size: 28px; font-weight: 800; margin-bottom: 6px;">Participant Directory</h1>
+                <p style="opacity: 0.9; font-size: 14px;">
+                    Official roster of registered vocalists for the National Singing Competition.
+                </p>
+            </div>
+            <div>
+                <a href="registration.html" class="btn btn-primary" style="background: #4f46e5;">+ Register Contestant</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="margin-top: 35px; margin-bottom: 60px;">
+
+        <div class="card" style="padding: 25px;">
+            <!-- Toolbar: Search & Filter -->
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 20px;">
+                <div style="font-size: 15px; font-weight: 700; color: var(--dark);">
+                    Total Registered: <span id="total-badge" style="background: #e0e7ff; color: #3730a3; padding: 4px 10px; border-radius: 999px; font-size: 13px;">5</span>
+                </div>
+                
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Search ID (e.g. SC001) or Name..." 
+                        class="form-control" 
+                        style="width: 260px; padding: 7px 12px; font-size: 13px;"
+                        oninput="filterDirectory()"
+                    >
+
+                    <select 
+                        id="categoryFilter" 
+                        class="form-control" 
+                        style="width: 170px; padding: 7px 12px; font-size: 13px;"
+                        onchange="filterDirectory()"
+                    >
+                        <option value="All">All Categories</option>
+                        <option value="Solo">Solo</option>
+                        <option value="Duet">Duet</option>
+                        <option value="Classical">Classical</option>
+                        <option value="Western">Western</option>
+                        <option value="Folk">Folk</option>
+                    </select>
+
+                    <button class="btn btn-outline" onclick="resetFilters()" style="padding: 7px 14px; font-size: 13px;">Reset</button>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div style="overflow-x: auto;">
+                <table class="data-table" id="participantsTable">
+                    <thead>
+                        <tr>
+                            <th>Registration ID</th>
+                            <th>Contestant Name</th>
+                            <th>Age</th>
+                            <th>Gender</th>
+                            <th>Category</th>
+                            <th>Email Address</th>
+                            <th>Phone</th>
+                            <th>Song / Language</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="empty-notice" style="display: none; text-align: center; padding: 40px; color: var(--gray);">
+                No matching contestants found.
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Singing Competition Portal</h4>
+                <p>An online web portal for participant registration, category management, audition passes, and organizer records.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <p><a href="index.html">Home</a> &bull; <a href="about.html">About</a> &bull; <a href="categories.html">Categories</a> &bull; <a href="registration.html">Register</a> &bull; <a href="login.html">Login</a></p>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <p>For assistance, contact the organizing helpdesk via the contact page.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Singing Competition Registration Portal &bull; All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <script>
+        const DEFAULT_PARTICIPANTS = [
+            { registrationId: 'SC001', name: 'Ankita Chanda', age: 21, gender: 'Female', email: 'ankita.chanda@college.edu', phone: '9876543210', category: 'Classical', language: 'Bengali / Hindi', songType: 'Raga Bhairavi Classical' },
+            { registrationId: 'SC002', name: 'Rahul Sharma', age: 23, gender: 'Male', email: 'rahul.sharma@example.com', phone: '9812345678', category: 'Solo', language: 'Hindi', songType: 'Bollywood Melody' },
+            { registrationId: 'SC003', name: 'Priya Patel', age: 19, gender: 'Female', email: 'priya.patel@example.com', phone: '9765432190', category: 'Western', language: 'English', songType: 'Acoustic Pop Vocal' },
+            { registrationId: 'SC004', name: 'Vikram Sen', age: 22, gender: 'Male', email: 'vikram.sen@example.com', phone: '9654321098', category: 'Folk', language: 'Assamese / Hindi', songType: 'Bihu & Traditional Folk' },
+            { registrationId: 'SC005', name: 'Aarav & Meera', age: 20, gender: 'Other', email: 'aarav.duet@example.com', phone: '9543210987', category: 'Duet', language: 'Hindi / English', songType: 'Harmonic Duet Medley' }
+        ];
+
+        function getParticipants() {
+            const raw = localStorage.getItem('singingParticipants');
+            if (raw) {
+                try {
+                    return JSON.parse(raw);
+                } catch (e) {
+                    return DEFAULT_PARTICIPANTS;
+                }
+            }
+            localStorage.setItem('singingParticipants', JSON.stringify(DEFAULT_PARTICIPANTS));
+            return DEFAULT_PARTICIPANTS;
+        }
+
+        function filterDirectory() {
+            const list = getParticipants();
+            const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+            const cat = document.getElementById('categoryFilter').value;
+
+            document.getElementById('total-badge').textContent = list.length;
+
+            const filtered = list.filter(p => {
+                const matchesCat = cat === 'All' || p.category.toLowerCase() === cat.toLowerCase();
+                const matchesQ = !q || p.registrationId.toLowerCase().includes(q) || p.name.toLowerCase().includes(q);
+                return matchesCat && matchesQ;
+            });
+
+            const tbody = document.getElementById('tableBody');
+            const emptyNotice = document.getElementById('empty-notice');
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '';
+                emptyNotice.style.display = 'block';
+            } else {
+                emptyNotice.style.display = 'none';
+                tbody.innerHTML = filtered.map(p => `
+                    <tr>
+                        <td><span class="badge badge-id" style="font-family: monospace; font-weight: 700; color: #4338ca; background: #e0e7ff; padding: 4px 8px; border-radius: 4px;">${p.registrationId}</span></td>
+                        <td><strong>${escapeHtml(p.name)}</strong></td>
+                        <td>${p.age}</td>
+                        <td>${p.gender}</td>
+                        <td><span class="badge badge-${p.category.toLowerCase()}">${p.category}</span></td>
+                        <td>${escapeHtml(p.email)}</td>
+                        <td style="font-family: monospace;">${escapeHtml(p.phone)}</td>
+                        <td>${escapeHtml(p.songType || '')} (${escapeHtml(p.language || '')})</td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('categoryFilter').value = 'All';
+            filterDirectory();
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // Check URL parameters for preset category filter (e.g. ?cat=Solo)
+            const params = new URLSearchParams(window.location.search);
+            const presetCat = params.get('category') || params.get('cat');
+            if (presetCat) {
+                const sel = document.getElementById('categoryFilter');
+                if (sel) sel.value = presetCat;
+            }
+            filterDirectory();
+        });
+    </script>
+
+</body>
+</html>
